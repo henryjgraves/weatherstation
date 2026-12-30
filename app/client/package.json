@@ -11,10 +11,10 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "jest": "^30.5.2",
     "react": "^19",
     "react-dom": "^19",
-    "react-router-dom": "^7.18.8"
+    "react-router-dom": "^7.18.8",
+    "vitest": "^5.1.2"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^8.0.0",

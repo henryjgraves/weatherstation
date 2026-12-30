@@ -1,28 +1,53 @@
-import {
-  render,
-  screen,
-  fireEvent,
-  describe,
-  test,
-} from '@testing-library/react';
-import { useNavigate } from 'react-router-dom';
+import { render, screen, fireEvent } from '@testing-library/react';
+import { useNavigate, MemoryRouter } from 'react-router-dom';
 import BackToDashboard from '../../src/components/BackToDashboard';
+import { describe, test, vi, beforeEach, expect } from 'vitest';
 
-// Mock the useNavigate hook using vitest's vi.mock
+// ======================================================================
+// 🧪 MOCKING ENVIRONMENT FOR STABLE TESTING
+// ======================================================================
+
+// 1. Mock global browser objects to prevent ReferenceError
+global.document = {
+  querySelector: vi.fn(),
+  getElementById: vi.fn(),
+};
+global.window = {
+  scrollTo: vi.fn(),
+};
+
+// 2. Mock react-router-dom to provide a controlled, stable context
 vi.mock('react-router-dom', () => ({
+  // Provide a functional mock for MemoryRouter
+  MemoryRouter: ({ children }) => <>{children}</>,
+  // Mock useNavigate to return a controllable mock function
   useNavigate: vi.fn(),
 }));
 
-describe('BackToDashboard', () => {
-  test('renders the back button correctly', () => {
-    // Mock the navigate function
-    const mockNavigate = vi.fn();
-    // Cast the mocked hook to the function we need to control
-    const navigate = useNavigate();
-    // Manually setting up the mock return value for clarity in the test
-    (navigate as any) = mockNavigate;
+// 3. Get references to the mocked functions
+const mockNavigate = vi.fn();
+useNavigate = vi.fn(() => mockNavigate); // Use the mocked useNavigate hook
 
-    render(<BackToDashboard />);
+// ======================================================================
+
+describe('BackToDashboard', () => {
+  beforeEach(() => {
+    // Reset mocks before each test
+    mockNavigate.mockClear();
+  });
+
+  // Helper wrapper function to provide the necessary router context
+  const renderComponent = (Component) => {
+    // Wrapping the component in MemoryRouter is crucial for hooks like useNavigate
+    return render(
+      <MemoryRouter>
+        <Component />
+      </MemoryRouter>,
+    );
+  };
+
+  test('renders the back button correctly', () => {
+    renderComponent(BackToDashboard);
 
     // Assert that the button text is visible
     expect(
@@ -31,13 +56,7 @@ describe('BackToDashboard', () => {
   });
 
   test('navigates to the dashboard when the button is clicked', () => {
-    // Mock the navigate function
-    const mockNavigate = vi.fn();
-    const navigate = useNavigate();
-    // Manually setting up the mock return value for clarity in the test
-    (navigate as any) = mockNavigate;
-
-    render(<BackToDashboard />);
+    renderComponent(BackToDashboard);
 
     // Find the button and simulate click
     const backButton = screen.getByRole('button', {
