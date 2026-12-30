@@ -5,14 +5,14 @@
  * It is included in `src/index.html`.
  */
 
-import { StrictMode } from "react";
-import { createRoot, type Root } from "react-dom/client";
-import AppWrapper from "./App"; // Changed import from App to AppWrapper
+import { StrictMode } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+import { App } from './App';
 
-const elem = document.getElementById("root")!;
+const elem = document.getElementById('root')!;
 const app = (
   <StrictMode>
-    <AppWrapper />
+    <App />
   </StrictMode>
 );
 
