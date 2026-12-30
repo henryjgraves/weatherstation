@@ -7,12 +7,12 @@
 
 import { StrictMode } from "react";
 import { createRoot, type Root } from "react-dom/client";
-import { App } from "./App";
+import AppWrapper from "./App"; // Changed import from App to AppWrapper
 
 const elem = document.getElementById("root")!;
 const app = (
   <StrictMode>
-    <App />
+    <AppWrapper />
   </StrictMode>
 );
 
