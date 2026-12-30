@@ -1,4 +1,14 @@
-:root {
+@import "tailwindcss";
+
+@theme {
+  --color-brand-500: oklch(0.62 0.21 275);
+  --font-display: "Satoshi", sans-serif;
+}
+
+@source "../components";
+@source "../packages/ui/src/**/*.{ts,tsx}";
+
+/* :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
   line-height: 1.5;
   color-scheme: light dark;
@@ -184,4 +194,4 @@ code {
   ::after {
     animation: none !important;
   }
-}
+} */

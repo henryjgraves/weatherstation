@@ -4,10 +4,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "bun --hot src/index.ts",
-    "build": "bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
-    "start": "NODE_ENV=production bun src/index.ts",
-    "typecheck": "bun check"
+    "dev:css": "bunx @tailwindcss/cli -i ./src/index.css -o ./src/output.css --watch",
+    "dev:app": "bun run --hot src/index.ts",
+    "dev": "bun run --parallel dev:css dev:app",
+    "server": "NODE_ENV=production bun src/index.ts",
+    "build": "bunx @tailwindcss/cli -i ./src/index.css -o ./src/output.css --minify && bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'""typecheck": "bun check"
   },
   "dependencies": {
     "react": "^19",
@@ -15,9 +16,11 @@
     "react-router-dom": "^7.18.8"
   },
   "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "@types/bun": "latest",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@types/bun": "latest"
+    "tailwindcss": "^4.3.5"
   },
   "peerDependencies": {
     "typescript": "^7"

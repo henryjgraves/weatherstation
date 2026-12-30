@@ -1,32 +1,19 @@
 import { Routes, Route, BrowserRouter } from 'react-router-dom';
 import { APITester } from './APITester';
+import DashboardPage from './pages/Dashboard';
+import LoginPage from './pages/LoginPage';
+import HumidityPage from './pages/HumidityPage';
+import RainfallPage from './pages/RainfallPage';
+import TemperaturePage from './pages/TemperaturePage';
+import WindPage from './pages/WindPage';
 import './index.css';
 
 import logo from './logo.svg';
 import reactLogo from './react.svg';
 
-// Placeholder components for the required pages
-// In a real application, these would be imported from separate files.
-const LoginPage = () => <h1>Login Page</h1>;
-const DashboardPage = () => <h1>Dashboard</h1>;
-const TemperaturePage = () => <h1>Temperature Readings</h1>;
-const RainfallPage = () => <h1>Rainfall Data</h1>;
-const WindPage = () => <h1>Wind Speed Data</h1>;
-const HumidityPage = () => <h1>Humidity Levels</h1>;
-
 export function App() {
   return (
     <div className="app">
-      <div className="logo-container">
-        <img src={logo} alt="Bun Logo" className="logo bun-logo" />
-        <img src={reactLogo} alt="React Logo" className="logo react-logo" />
-      </div>
-
-      <h1 className="app-title">Bun + Reacttests</h1>
-      <p>
-        Edit <code className="code">src/App.tsx</code> and save to test HMR
-      </p>
-
       {/* Router setup */}
       <BrowserRouter>
         <div className="content-area">
