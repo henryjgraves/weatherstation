@@ -36,18 +36,13 @@ describe('BackToDashboard', () => {
     mockNavigate.mockClear();
   });
 
-  // Helper wrapper function to provide the necessary router context
-  const renderComponent = (Component) => {
-    // Wrapping the component in MemoryRouter is crucial for hooks like useNavigate
-    return render(
+  test('renders the back button correctly', () => {
+    // Render directly, passing MemoryRouter wrapper
+    render(
       <MemoryRouter>
-        <Component />
+        <BackToDashboard />
       </MemoryRouter>,
     );
-  };
-
-  test('renders the back button correctly', () => {
-    renderComponent(BackToDashboard);
 
     // Assert that the button text is visible
     expect(
@@ -56,7 +51,12 @@ describe('BackToDashboard', () => {
   });
 
   test('navigates to the dashboard when the button is clicked', () => {
-    renderComponent(BackToDashboard);
+    // Render directly, passing MemoryRouter wrapper
+    render(
+      <MemoryRouter>
+        <BackToDashboard />
+      </MemoryRouter>,
+    );
 
     // Find the button and simulate click
     const backButton = screen.getByRole('button', {
