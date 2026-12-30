@@ -1,0 +1,173 @@
+
+Merging object attributes
+
+
+Discarded input sections
+
+ .text          0x00000000        0x0 build/startup.o
+ .data          0x00000000        0x0 build/startup.o
+ .bss           0x00000000        0x0 build/startup.o
+ .text          0x00000000        0x0 build/main.o
+ .data          0x00000000        0x0 build/main.o
+ .bss           0x00000000        0x0 build/main.o
+ .text          0x00000000        0x0 build/driver.o
+ .data          0x00000000        0x0 build/driver.o
+ .bss           0x00000000        0x0 build/driver.o
+ .text.DisableGPIOPortClock
+                0x00000000       0x3c build/driver.o
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x00000000         0x00040000         xr
+SRAM             0x20000000         0x00008000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD build/startup.o
+LOAD build/main.o
+LOAD build/driver.o
+                0x20008000                        _estack = (ORIGIN (SRAM) + LENGTH (SRAM))
+
+.text           0x00000000      0x218
+ *(.isr_vector)
+ .isr_vector    0x00000000       0x40 build/startup.o
+                0x00000000                vectors
+ *(.text*)
+ .text.Default_Handler
+                0x00000040        0x8 build/startup.o
+                0x00000040                DebugMon_Handler
+                0x00000040                HardFault_Handler
+                0x00000040                SysTick_Handler
+                0x00000040                PendSV_Handler
+                0x00000040                NMI_Handler
+                0x00000040                UsageFault_Handler
+                0x00000040                MemManage_Handler
+                0x00000040                SVC_Handler
+                0x00000040                BusFault_Handler
+ .text.Reset_Handler
+                0x00000048       0x5c build/startup.o
+                0x00000048                Reset_Handler
+ .text.main     0x000000a4       0x5c build/main.o
+                0x000000a4                main
+ .text.GetRegisterPtr
+                0x00000100       0x14 build/driver.o
+                0x00000100                GetRegisterPtr
+ .text.SetGPIOPortClock
+                0x00000114       0x2c build/driver.o
+                0x00000114                SetGPIOPortClock
+ .text.GPIOPortClockEnabled
+                0x00000140       0x24 build/driver.o
+                0x00000140                GPIOPortClockEnabled
+ .text.Delay    0x00000164       0x30 build/driver.o
+                0x00000164                Delay
+ .text.EnablePortFLEDPins
+                0x00000194       0x4c build/driver.o
+                0x00000194                EnablePortFLEDPins
+ .text.DisablePortFLEDPins
+                0x000001e0       0x38 build/driver.o
+                0x000001e0                DisablePortFLEDPins
+ *(.rodata*)
+                0x00000218                        . = ALIGN (0x4)
+
+.glue_7         0x00000218        0x0
+ .glue_7        0x00000218        0x0 linker stubs
+
+.glue_7t        0x00000218        0x0
+ .glue_7t       0x00000218        0x0 linker stubs
+
+.vfp11_veneer   0x00000218        0x0
+ .vfp11_veneer  0x00000218        0x0 linker stubs
+
+.v4_bx          0x00000218        0x0
+ .v4_bx         0x00000218        0x0 linker stubs
+
+.iplt           0x00000218        0x0
+ .iplt          0x00000218        0x0 build/startup.o
+
+.rel.dyn        0x00000218        0x0
+ .rel.iplt      0x00000218        0x0 build/startup.o
+
+.data           0x20000000        0x0 load address 0x00000218
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.data*)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _edata = .
+                0x00000218                        _sidata = LOADADDR (.data)
+
+.igot.plt       0x20000000        0x0 load address 0x00000218
+ .igot.plt      0x20000000        0x0 build/startup.o
+
+.bss            0x20000000        0x0 load address 0x00000218
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sbss = .
+ *(.bss*)
+ *(COMMON)
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _ebss = .
+OUTPUT(build/main.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x450
+ .debug_info    0x00000000      0x16b build/startup.o
+ .debug_info    0x0000016b      0x10c build/main.o
+ .debug_info    0x00000277      0x1d9 build/driver.o
+
+.debug_abbrev   0x00000000      0x2e7
+ .debug_abbrev  0x00000000       0xfe build/startup.o
+ .debug_abbrev  0x000000fe       0xc5 build/main.o
+ .debug_abbrev  0x000001c3      0x124 build/driver.o
+
+.debug_aranges  0x00000000       0x98
+ .debug_aranges
+                0x00000000       0x28 build/startup.o
+ .debug_aranges
+                0x00000028       0x20 build/main.o
+ .debug_aranges
+                0x00000048       0x50 build/driver.o
+
+.debug_rnglists
+                0x00000000       0x63
+ .debug_rnglists
+                0x00000000       0x19 build/startup.o
+ .debug_rnglists
+                0x00000019       0x13 build/main.o
+ .debug_rnglists
+                0x0000002c       0x37 build/driver.o
+
+.debug_line     0x00000000      0x2d1
+ .debug_line    0x00000000       0xd4 build/startup.o
+ .debug_line    0x000000d4       0xab build/main.o
+ .debug_line    0x0000017f      0x152 build/driver.o
+
+.debug_str      0x00000000      0x286
+ .debug_str     0x00000000      0x286 build/startup.o
+                                0x1c5 (size before relaxing)
+ .debug_str     0x00000286        0x0 build/main.o
+                                0x1e9 (size before relaxing)
+ .debug_str     0x00000286        0x0 build/driver.o
+                                0x23f (size before relaxing)
+
+.comment        0x00000000       0x1e
+ .comment       0x00000000       0x1e build/startup.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 build/main.o
+                                 0x1f (size before relaxing)
+ .comment       0x0000001e        0x0 build/driver.o
+                                 0x1f (size before relaxing)
+
+.ARM.attributes
+                0x00000000       0x34
+ .ARM.attributes
+                0x00000000       0x34 build/startup.o
+ .ARM.attributes
+                0x00000034       0x34 build/main.o
+ .ARM.attributes
+                0x00000068       0x34 build/driver.o
+
+.debug_frame    0x00000000      0x190
+ .debug_frame   0x00000000       0x48 build/startup.o
+ .debug_frame   0x00000048       0x34 build/main.o
+ .debug_frame   0x0000007c      0x114 build/driver.o
