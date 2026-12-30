@@ -7,8 +7,9 @@
     "dev:css": "bunx @tailwindcss/cli -i ./src/index.css -o ./src/output.css --watch",
     "dev:app": "bun run --hot src/index.ts",
     "dev": "bun run --parallel dev:css dev:app",
-    "server": "NODE_ENV=production bun src/index.ts",
-    "build": "bunx @tailwindcss/cli -i ./src/index.css -o ./src/output.css --minify && bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'""typecheck": "bun check"
+    "build": "bunx @tailwindcss/cli -i ./src/index.css -o ./src/output.css --minify && bun build ./src/index.html --outdir=dist --sourcemap --target=browser --minify --define:process.env.NODE_ENV='\"production\"' --env='BUN_PUBLIC_*'",
+    "typecheck": "bun check",
+    "server": "NODE_ENV=production bun src/index.ts"
   },
   "dependencies": {
     "react": "^19",
