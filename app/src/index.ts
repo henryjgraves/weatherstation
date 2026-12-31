@@ -1,9 +1,15 @@
 import { serve } from 'bun';
 import index from './index.html';
+import type { TemperatureReading } from '@/types';
+import SensorSimulator from './SensorSimulator';
 
-import MQTTClient from './mqtt-client';
+import SensorDataTracker from './SensorDataTracker';
 
-const client = new MQTTClient();
+const clients = new Set();
+
+// import MQTTClient from './mqtt-client';
+
+// const client = new MQTTClient();
 
 const server = serve({
   routes: {
@@ -12,9 +18,16 @@ const server = serve({
 
     '/api/temp': {
       GET() {
-        console.log('api/temp');
-        // get temperature from mqtt client
-        return Response.json({ temp: '20', method: 'GET' });
+        console.log('/api/temp ' + new Date().toString());
+
+        // build data package.
+        const data: TemperatureReading | null =
+          SensorDataTracker.getCurrentTemperatureReading();
+
+        // actually add to the tracker when receiving data from MQTT, not on API request.
+
+        // send response
+        return Response.json(data);
       },
     },
 
@@ -57,3 +70,7 @@ const server = serve({
 });
 
 console.log(`🚀 Server running at ${server.url}`);
+
+// at periodic intervals, call simulated publish
+const simulator = new SensorSimulator();
+simulator.start();
