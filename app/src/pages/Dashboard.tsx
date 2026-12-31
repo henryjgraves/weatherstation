@@ -5,8 +5,7 @@ import Navbar from '@/components/Navbar';
 
 const DashboardPage = () => {
   return (
-    <div className="p-8 bg-gray-50 min-h-screen">
-      <Navbar />
+    <div className="p-8 pt-30 bg-gray-50 min-h-screen">
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">

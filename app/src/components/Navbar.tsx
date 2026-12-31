@@ -11,9 +11,9 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="flex justify-between items-center mb-6 p-4 border-b border-gray-200 bg-white shadow-sm">
+      <nav className="flex  mb-6 p-4 border-b border-gray-200 bg-white shadow-sm">
         {/* Right Segment: Navigation Links */}
-        <div className="flex space-x-2">
+        <div className="flex">
           <Button secondary onClick={() => handleNavigation('/dashboard')}>
             Dashboard
           </Button>
