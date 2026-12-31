@@ -1,7 +1,9 @@
 import { serve } from 'bun';
 import index from './index.html';
 
-import mqtt from 'mqtt';
+import MQTTClient from './mqtt-client';
+
+const client = new MQTTClient();
 
 const server = serve({
   routes: {
@@ -10,7 +12,9 @@ const server = serve({
 
     '/api/temp': {
       GET() {
-        return Response.json({ data: '20', method: 'GET' });
+        console.log('api/temp');
+        // get temperature from mqtt client
+        return Response.json({ temp: '20', method: 'GET' });
       },
     },
 
