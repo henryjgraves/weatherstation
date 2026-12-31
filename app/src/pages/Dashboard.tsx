@@ -1,10 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import Card from '../components/Card';
+import Navbar from '@/components/Navbar';
 
 const DashboardPage = () => {
   return (
     <div className="p-8 bg-gray-50 min-h-screen">
+      <Navbar />
       <div className="max-w-6xl mx-auto">
         {/* Header */}
         <div className="mb-8">
