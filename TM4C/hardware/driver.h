@@ -3,7 +3,7 @@
 
 #include <stdint.h>
 
-volatile uint32_t* GetRegisterPtr(uint32_t RegisterMemoryLocation);
+volatile uint32_t* GetRegister(uint32_t RegisterMemoryLocation);
 
 void SetGPIOPortClock(uint32_t PortClockBitMask);
 void DisableGPIOPortClock(uint32_t PortClockBitMask);

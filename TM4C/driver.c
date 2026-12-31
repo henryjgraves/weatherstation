@@ -1,18 +1,18 @@
 #include "hardware/driver.h"
 #include "hardware/memory.h"
 
-volatile uint32_t* GetRegisterPtr(uint32_t RegisterMemoryLocation) {
+volatile uint32_t* GetRegister(uint32_t RegisterMemoryLocation) {
   return (volatile uint32_t *)(RegisterMemoryLocation);
 }
 
 void SetGPIOPortClock(uint32_t PortClockBitMask) {
-  volatile uint32_t* RCGCGPIO = GetRegisterPtr(GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET);
+  volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
   *RCGCGPIO |= PortClockBitMask;
   (void)*RCGCGPIO;
 }
 
 void DisableGPIOPortClock(uint32_t PortClockBitMask) {
-  volatile uint32_t* RCGCGPIO = GetRegisterPtr(GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET);
+  volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
   if (!PortClockBitMask) {
     *RCGCGPIO |= RESET;
   } else {
@@ -22,7 +22,7 @@ void DisableGPIOPortClock(uint32_t PortClockBitMask) {
 }
 
 int GPIOPortClockEnabled(uint32_t PortClockBitMask) {
-  volatile uint32_t* RCGCGPIO = GetRegisterPtr(GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET);
+  volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
   return (*RCGCGPIO & PortClockBitMask);
 }
 
@@ -32,19 +32,20 @@ void Delay(int ms) {
 
 // specific to Port F
 void EnablePortFLEDPins() {
-  volatile uint32_t* GPIO_PortFDirRegPtr = GetRegisterPtr(GPIO_PORTF_DIR);
-  volatile uint32_t* GPIO_PortFDenRegPtr = GetRegisterPtr(GPIO_PORTF_DEN);
+  volatile uint32_t* GPIO_PortFDirRegPtr = GetRegister(GPIO_PORTF_DIR);
+  volatile uint32_t* GPIO_PortFDenRegPtr = GetRegister(GPIO_PORTF_DEN);
 
   if (GPIOPortClockEnabled(GPIO_PORTF_CLOCK_BITMASK)) {
     // Set Pins 1-3 as output, enable pins as digital
-    *GPIO_PortFDirRegPtr |= GPIO_PIN_1_OUT | GPIO_PIN_2_OUT | GPIO_PIN_3_OUT;
+    // pin 1 (red LED) is set as input to disable it because it's BORKEN.
+    *GPIO_PortFDirRegPtr |= GPIO_PIN_1_IN | GPIO_PIN_2_OUT | GPIO_PIN_3_OUT;
     *GPIO_PortFDenRegPtr |= GPIO_PIN_1_OUT | GPIO_PIN_2_OUT | GPIO_PIN_3_OUT;
   }
 }
 
 void DisablePortFLEDPins() {
-  volatile uint32_t* GPIO_PortFDirRegPtr = GetRegisterPtr(GPIO_PORTF_DIR);
-  volatile uint32_t* GPIO_PortFDenRegPtr = GetRegisterPtr(GPIO_PORTF_DEN);
+  volatile uint32_t* GPIO_PortFDirRegPtr = GetRegister(GPIO_PORTF_DIR);
+  volatile uint32_t* GPIO_PortFDenRegPtr = GetRegister(GPIO_PORTF_DEN);
   // Reset registers
   *GPIO_PortFDirRegPtr |= RESET;
   *GPIO_PortFDenRegPtr |= RESET;

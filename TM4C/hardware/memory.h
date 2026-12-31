@@ -31,33 +31,48 @@
 #define GPIO_CLOCK_BASE           (0x400FE000UL)
 #define GPIO_CLOCK_OFFSET         (0x608UL)
 #define GPIO_CLOCK_RESET          (0x00000000UL)
-#define GPIO_CLOCK_REG            (*(volatile uint32_t *) (GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET))
+#define GPIO_CLOCK                (GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET)
 
 
 
 /**
   GPIO Data Offset (same for all gpio ports)
 */
+// 0x38?
 #define GPIODATA              (0x00000000UL)
+
+/**
+  GPIO Lock Value
+*/
+#define GPIO_UNLOCK           (0x4C4F434BUL)
 
 
 /**
   GPIO PORT F OFFSETS
+
+  some of these are generic offsets, not specific to any port
+  and should be renamed.
 */
-#define GPIO_PORTF_DIR_OFFSET     (0x400U)
-#define GPIO_PORTF_DEN_OFFSET     (0x51CU)
-#define GPIO_PORTF_PIN123_OFFSET  (0x038U)
+#define GPIO_DIR_OFFSET     (0x400U)
+#define GPIO_DEN_OFFSET     (0x51CU)
+#define GPIO_DATA_OFFSET    (0x38U)
+#define GPIO_LOCK_OFFSET    (0x520U)
+#define GPIO_COMMIT_OFFSET  (0x524U)
+#define GPIO_AFSEL_OFFSET   (0x420U)
 
 /**
   GPIO PORT F
 */
 #define GPIO_PORTF_BASE_APB       (0x40025000UL)
-#define GPIO_PORTF_BASE_AHB       (0x4005D000UL) // not using
+// #define GPIO_PORTF_BASE_AHB       (0x4005D000UL) // not using
 #define GPIO_PORTF_CLOCK_BITMASK  (1ul << 5)
-#define GPIO_PORTF_DIR            (GPIO_PORTF_BASE_APB + GPIO_PORTF_DIR_OFFSET)
-#define GPIO_PORTF_DEN            (GPIO_PORTF_BASE_APB + GPIO_PORTF_DEN_OFFSET)
+#define GPIO_PORTF_DIR            (GPIO_PORTF_BASE_APB + GPIO_DIR_OFFSET)
+#define GPIO_PORTF_DEN            (GPIO_PORTF_BASE_APB + GPIO_DEN_OFFSET)
+#define GPIO_PORTF_LOCK           (GPIO_PORTF_BASE_APB + GPIO_LOCK_OFFSET)
+#define GPIO_PORTF_COMMIT         (GPIO_PORTF_BASE_APB + GPIO_COMMIT_OFFSET)
+#define GPIO_PORTF_AFSEL          (GPIO_PORTF_BASE_APB + GPIO_AFSEL_OFFSET)
 
-#define GPIO_PORTF_LED            (*(volatile uint32_t *)(GPIO_PORTF_BASE_APB + GPIO_PORTF_PIN123_OFFSET))
+#define GPIO_PORTF_DATA           (GPIO_PORTF_BASE_APB + GPIO_DATA_OFFSET)
 /**
   GPIO Pin Definitions
 
