@@ -6,6 +6,7 @@ import HumidityPage from './pages/HumidityPage';
 import RainfallPage from './pages/RainfallPage';
 import TemperaturePage from './pages/TemperaturePage';
 import WindPage from './pages/WindPage';
+import Banner from './components/Banner';
 import './index.css';
 
 import logo from './logo.svg';
@@ -17,6 +18,7 @@ export function App() {
       {/* Router setup */}
       <BrowserRouter>
         <div className="content-area">
+          <Banner />
           <Routes>
             <Route path="/" element={<LoginPage />} />
             <Route path="/login" element={<LoginPage />} />
