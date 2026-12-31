@@ -1,10 +1,24 @@
 import { serve } from 'bun';
 import index from './index.html';
 
+import mqtt from 'mqtt';
+
 const server = serve({
   routes: {
     // Serve index.html for all unmatched routes.
     '/*': index,
+
+    '/api/temp': {
+      GET() {
+        return Response.json({ data: '20', method: 'GET' });
+      },
+    },
+
+    '/api/hum': {
+      GET() {
+        return Response.json({ data: '15', method: 'GET' });
+      },
+    },
 
     '/api/hello': {
       GET() {
