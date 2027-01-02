@@ -1,33 +1,16 @@
-#include "hardware/driver.h"
-#include "hardware/memory.h"
+#include "gpio.h"
 
-volatile uint32_t* GetRegister(uint32_t RegisterMemoryLocation) {
-  return (volatile uint32_t *)(RegisterMemoryLocation);
-}
 
-void SetGPIOPortClock(uint32_t PortClockBitMask) {
+void SetGPIOPortClock(uint32_t PortClock, uint32_t State) {
   volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
-  *RCGCGPIO |= PortClockBitMask;
+  *RCGCGPIO |= (State << PortClock);
   (void)*RCGCGPIO;
 }
 
-void DisableGPIOPortClock(uint32_t PortClockBitMask) {
-  volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
-  if (!PortClockBitMask) {
-    *RCGCGPIO |= RESET;
-  } else {
-    *RCGCGPIO |= PortClockBitMask;
-  }
-  (void)*RCGCGPIO;
-}
 
-int GPIOPortClockEnabled(uint32_t PortClockBitMask) {
+int GPIOPortClockEnabled(uint32_t PortClock) {
   volatile uint32_t* RCGCGPIO = GetRegister(GPIO_CLOCK);
-  return (*RCGCGPIO & PortClockBitMask);
-}
-
-void Delay(int ms) {
-  for (int i = 0; i < ms*1000; i++);
+  return (*RCGCGPIO & (1ul << PortClock));
 }
 
 // specific to Port F
@@ -41,6 +24,14 @@ void EnablePortFLEDPins() {
     *GPIO_PortFDirRegPtr |= GPIO_PIN_1_IN | GPIO_PIN_2_OUT | GPIO_PIN_3_OUT;
     *GPIO_PortFDenRegPtr |= GPIO_PIN_1_OUT | GPIO_PIN_2_OUT | GPIO_PIN_3_OUT;
   }
+}
+
+void SetPortPinDirections(uint32_t PortDirectionAddress, uint32_t PinDirectionValues) {
+  *GetRegister(PortDirectionAddress) |= PinDirectionValues;
+}
+
+void SetPortDigitalEnabled(uint32_t PortDigitalEnableAddress, uint32_t PinDigitalEnableValues) {
+  *GetRegister(PortDigitalEnableAddress) |= PinDigitalEnableValues;
 }
 
 void DisablePortFLEDPins() {

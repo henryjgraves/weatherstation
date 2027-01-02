@@ -1,9 +1,12 @@
 #ifndef MEMORY_MAP_H
 #define MEMORY_MAP_H
 
-#define NULL                  (0x0UL);
+#define NULL                  (0x0UL)
 
-#define RESET                 (0x00000000UL);
+#define RESET                 (0x00000000UL)
+
+#define ON                    (1ul)
+#define OFF                   (0ul)
 
 /**
   The base (starting) address for flash memory
@@ -34,7 +37,6 @@
 #define GPIO_CLOCK                (GPIO_CLOCK_BASE + GPIO_CLOCK_OFFSET)
 
 
-
 /**
   GPIO Data Offset (same for all gpio ports)
 */
@@ -46,33 +48,6 @@
 */
 #define GPIO_UNLOCK           (0x4C4F434BUL)
 
-
-/**
-  GPIO PORT F OFFSETS
-
-  some of these are generic offsets, not specific to any port
-  and should be renamed.
-*/
-#define GPIO_DIR_OFFSET     (0x400U)
-#define GPIO_DEN_OFFSET     (0x51CU)
-#define GPIO_DATA_OFFSET    (0x38U)
-#define GPIO_LOCK_OFFSET    (0x520U)
-#define GPIO_COMMIT_OFFSET  (0x524U)
-#define GPIO_AFSEL_OFFSET   (0x420U)
-
-/**
-  GPIO PORT F
-*/
-#define GPIO_PORTF_BASE_APB       (0x40025000UL)
-// #define GPIO_PORTF_BASE_AHB       (0x4005D000UL) // not using
-#define GPIO_PORTF_CLOCK_BITMASK  (1ul << 5)
-#define GPIO_PORTF_DIR            (GPIO_PORTF_BASE_APB + GPIO_DIR_OFFSET)
-#define GPIO_PORTF_DEN            (GPIO_PORTF_BASE_APB + GPIO_DEN_OFFSET)
-#define GPIO_PORTF_LOCK           (GPIO_PORTF_BASE_APB + GPIO_LOCK_OFFSET)
-#define GPIO_PORTF_COMMIT         (GPIO_PORTF_BASE_APB + GPIO_COMMIT_OFFSET)
-#define GPIO_PORTF_AFSEL          (GPIO_PORTF_BASE_APB + GPIO_AFSEL_OFFSET)
-
-#define GPIO_PORTF_DATA           (GPIO_PORTF_BASE_APB + GPIO_DATA_OFFSET)
 /**
   GPIO Pin Definitions
 
@@ -94,6 +69,37 @@
 #define GPIO_PIN_3_IN     (0ul << 3)
 
 
+/**
+  GPIO PORT OFFSETS
+*/
+#define GPIO_DIR_OFFSET     (0x400U)
+#define GPIO_DEN_OFFSET     (0x51CU)
+#define GPIO_LOCK_OFFSET    (0x520U)
+#define GPIO_COMMIT_OFFSET  (0x524U)
+#define GPIO_AFSEL_OFFSET   (0x420U)
+
+/**
+  GPIO PORT F
+*/
+#define GPIO_PORTF_BASE_APB       (0x40025000UL)
+// #define GPIO_PORTF_BASE_AHB       (0x4005D000UL) // not using
+#define GPIO_PORTF_CLOCK_BITMASK  (1ul << 5)
+#define GPIO_PORT_F_CLOCK         (5)
+#define GPIO_PORTF_DIR            (GPIO_PORTF_BASE_APB + GPIO_DIR_OFFSET)
+#define GPIO_PORTF_DEN            (GPIO_PORTF_BASE_APB + GPIO_DEN_OFFSET)
+#define GPIO_PORTF_LOCK           (GPIO_PORTF_BASE_APB + GPIO_LOCK_OFFSET)
+#define GPIO_PORTF_COMMIT         (GPIO_PORTF_BASE_APB + GPIO_COMMIT_OFFSET)
+#define GPIO_PORTF_AFSEL          (GPIO_PORTF_BASE_APB + GPIO_AFSEL_OFFSET)
+#define GPIO_PORTF_DATA_OFFSET    (0x38U)
+
+#define GPIO_PORTF_DATA           (GPIO_PORTF_BASE_APB + GPIO_PORTF_DATA_OFFSET)
+
+/**
+  GPIO Port D 
+*/
+#define GPIO_PORT_D_BASE          (0x40007000UL)
+#define GPIO_PORT_D_CLOCK              (3)
+#define GPIO_PORT_D_DATA          (GPIO_PORT_D_BASE + 0x098UL)
 
 /**
   SysTick Control and Status Register
@@ -103,6 +109,20 @@
 #define STCTRL_RESET          (0x00000004UL)
 
 
+/**
+  16/32-bit General-Purpose Timer Run Mode Clock Gating Control (RCGCTIMER), offset 0x604
+*/
+#define RCGCTIMER_BASE        (0x400FE000UL)
+#define RCGCTIMER_OFFSET      (0x604U)
+
+/**
+  RCGCPWM
+  Pulse Width Modulator Run Mode Clock Gating Control
+*/
+#define RCGCPWM_BASE          (0x400FE000UL)
+#define RCGCPWM_OFFSET        (0x640U)
+#define RCGCPWM_PWM0          (0)
+#define RCGCPWM_PWM1          (1)
 
 #endif // MEMORY_MAP_H
 

@@ -20,11 +20,8 @@ const server = serve({
       GET() {
         console.log('/api/temp ' + new Date().toString());
 
-        // build data package.
-        const data: TemperatureReading | null =
-          SensorDataTracker.getCurrentTemperatureReading();
-
         // actually add to the tracker when receiving data from MQTT, not on API request.
+        const data = SensorDataTracker.getCurrentTemperatureReading();
 
         // send response
         return Response.json(data);

@@ -11,7 +11,7 @@ class MQTTClient {
       console.log('client connected');
       c.subscribe('dev/topic');
 
-      c.publish('dev/topic', 'Hello, MQTT!');
+      c.publish('dev/topic', Buffer<ArrayBufferLike>(20));
     });
   }
 

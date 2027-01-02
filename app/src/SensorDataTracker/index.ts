@@ -84,6 +84,17 @@ class SensorData {
   getCurrentTemperatureReading = () => {
     return this.currentTemperature;
   };
+
+  calculateRateOfChange = () => {
+    // will return temp/hr (ie: temperature rose 5 degrees over the last hour)
+    // get current reading
+    const currentTemp = this.getCurrentTemperatureReading()?.temperature;
+    // get reading from an hour ago
+
+    // im tired..
+
+    // compute the temperature difference and return it
+  };
 }
 
 export default new SensorData();
